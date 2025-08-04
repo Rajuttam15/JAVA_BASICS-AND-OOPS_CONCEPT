@@ -20,9 +20,10 @@ public class max_subarray_sum {
             
         }
         System.out.println("max sum: "+max_sum);
+        
     }
     public static void main(String args[]){
-        int number[]={5,6,7,8,9};
+        int number[]={2, 3, -8, 7, -1, 2, 3};
         max_subarray(number);
     }
     

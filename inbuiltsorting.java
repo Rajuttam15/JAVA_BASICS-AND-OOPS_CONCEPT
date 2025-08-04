@@ -12,7 +12,7 @@ public class inbuiltsorting {
 
     public static void main(String args[]){
         Integer arr[]={5,1,6,4,3,2};
-        Arrays.sort(arr,0,3,Collections.reverseOrder());
+        Arrays.sort(arr);
         print_array(arr);
 
     }
