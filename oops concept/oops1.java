@@ -46,7 +46,7 @@ class Student {
 }
 
 class BankAccount {
-    default String accountnumber;
+    String accountnumber;
     private String password;
     void SetPassword(String newPassword) {
         password = newPassword;

@@ -17,44 +17,71 @@
 
 // The public class that contains the main method. Its name should match the file name (e.g., Encapsulation.java).
 public class Encapsulation {
-
-    // The main entry point for the Java application.
-    /**
-     * @param args
-     */
     public static void main(String[] args) {
+        // Create a Pen object
+        Pen myPen = new Pen();
         
-        // Correctly create an instance (object) of the Pen class using the default constructor.
-        final Pen p1 = new Pen();
+        // Set values using setter methods (controlled access)
+        myPen.setColor("Blue");
+        myPen.setTip("Fine");
         
-        // Correctly use the public setter methods to assign values to the object's private fields.
-        // This is the proper way to modify the object's state from outside the class.
-        p1.setColor("Blue");
-        p1.setTip("Fine");
+        // Get values using getter methods
+        System.out.println("Pen color: " + myPen.getColor());
+        System.out.println("Pen tip: " + myPen.getTip());
         
-        // Correctly use the public getter methods to retrieve the values from the object's private fields.
-        // This is the proper way to access the object's state.
-        System.out.println("Pen color: " + p1.getColor());
-        System.out.println("Pen tip: " + p1.getTip());
+        // Direct access to fields is not possible due to private access modifier
+        // myPen.color = "Red";  // This would cause a compilation error
     }
+}
 
-
-// A well-encapsulated class. It can be in the same file because it's not declared as 'public'.
+// A properly encapsulated class
 class Pen {
-    public String color;
-    public String tip;
-
+    // Private instance variables (data hiding)
+    private String color;
+    private String tip;
+    
+    // Default constructor
+    public Pen() {
+        this.color = "Black"; // Default color
+        this.tip = "Medium";  // Default tip
+    }
+    
+    // Parameterized constructor
+    public Pen(String color, String tip) {
+        this.color = color;
+        this.tip = tip;
+    }
+    
+    // Public getter method for color
     public String getColor() {
         return color;
     }
+    
+    // Public setter method for color with validation
     public void setColor(String newColor) {
-        this.color = newColor;
+        if (newColor != null && !newColor.trim().isEmpty()) {
+            this.color = newColor;
+        } else {
+            System.out.println("Invalid color! Color not changed.");
+        }
     }
+    
+    // Public getter method for tip
     public String getTip() {
         return tip;
     }
+    
+    // Public setter method for tip with validation
     public void setTip(String newTip) {
-        this.tip = newTip;
+        if (newTip != null && !newTip.trim().isEmpty()) {
+            this.tip = newTip;
+        } else {
+            System.out.println("Invalid tip! Tip not changed.");
+        }
     }
-}
+    
+    // Additional method to display pen information
+    public void displayPenInfo() {
+        System.out.println("Pen Details - Color: " + color + ", Tip: " + tip);
+    }
 }

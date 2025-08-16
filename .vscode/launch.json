@@ -6,6 +6,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "list1",
+            "request": "launch",
+            "mainClass": "ArrayList.list1",
+            "projectName": "JAVA_47f1ce68"
+        },
+        {
+            "type": "java",
+            "name": "Stack_implement_LL",
+            "request": "launch",
+            "mainClass": "Stack_implement_LL",
+            "projectName": "JAVA_47f1ce68"
+        },
+        {
+            "type": "java",
             "name": "permutation",
             "request": "launch",
             "mainClass": "SDE.permutation",
